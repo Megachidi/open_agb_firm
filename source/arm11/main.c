@@ -31,9 +31,9 @@
 int main(void)
 {
 	Result res = oafParseConfigEarly();
-	GFX_init(GFX_BGR8, GFX_BGR565, GFX_TOP_2D);
+	GFX_init(GFX_BGR565, GFX_BGR565, GFX_TOP_2D);
 	changeBacklight(0); // Apply backlight config.
-	consoleInit(GFX_LCD_BOT, NULL);
+	consoleInit(GFX_LCD_TOP, NULL);
 	//CODEC_init();
 
 	if(res == RES_OK && (res = oafInitAndRun()) == RES_OK)
