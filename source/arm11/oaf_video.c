@@ -37,6 +37,7 @@
 #include "arm11/gpu_cmd_lists.h"
 #include "system.h"
 #include "arm11/fast_frame_convert.h"
+#include "arm11/console.h"
 
 
 #define COLOR_LUT_ADDR (0x1FF00000u)
@@ -444,6 +445,15 @@ static KHandle setupFrameCapture(const u8 scaler, const bool colorCorrectionEnab
 
 KHandle OAF_videoInit(void)
 {
+	// Menu-on-top patch: the menus ran on the top screen in 16-bit.
+	// Switch it back to the 24-bit format the game output expects,
+	// restore double buffering and move the text console to the bottom screen.
+	if(GFX_getFormat(GFX_LCD_TOP) != GFX_BGR8)
+	{
+		GFX_setFormat(GFX_BGR8, GFX_BGR565, GFX_TOP_2D);
+		GFX_setDoubleBuffering(GFX_LCD_TOP, true);
+		consoleInit(GFX_LCD_BOT, NULL);
+	}
 #ifdef NDEBUG
 	// Force black and turn the backlight off on the bottom screen.
 	// Don't turn the backlight off on 2DS (1 panel).
